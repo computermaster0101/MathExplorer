@@ -75,12 +75,12 @@ aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;
 .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .lbl b{font:500 11px 'JetBrains Mono',monospace;color:var(--text);letter-spacing:0;text-transform:none;text-align:right}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.seg button{background:none;border:0;color:var(--mute);font:500 13px Inter,sans-serif;padding:8px 4px;border-radius:7px;cursor:pointer}
+.seg button{min-width:0;overflow-wrap:break-word;hyphens:auto;background:none;border:0;color:var(--mute);font:500 13px Inter,sans-serif;padding:8px 4px;border-radius:7px;cursor:pointer}
 .seg button.on{background:var(--sel);color:var(--text)}
-.seg.g2{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
-.seg.g3{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
-.seg.g4{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
-.seg.g5{grid-auto-flow:row;grid-template-columns:repeat(5,1fr)} .seg.g5 button{padding-left:2px;padding-right:2px}
+.seg.g2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.g3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg.g4{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.g5{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))} .seg.g5 button{padding-left:2px;padding-right:2px}
 .row{display:flex;align-items:center;gap:10px;margin:7px 0}
 .row span{width:30px;font:500 12px 'JetBrains Mono',monospace;color:var(--mute)}
 .row output{width:48px;text-align:right;font:500 12px 'JetBrains Mono',monospace}
@@ -377,7 +377,7 @@ html.calm *, html.calm *::before, html.calm *::after{transition:none !important;
   #stageBtns .tbPlayer .ibtn{min-width:0;flex:1 1 auto} #stageBtns .tbPlayer .tbLbl{max-width:100%;overflow:hidden;text-overflow:clip}
   #stageBtns.allOpen .tbGroup:not(.tbPlayer) .tbLbl{display:none}
   #stageBtns.allOpen .tbGroup:not(.tbPlayer) .ibtn{height:40px;min-width:clamp(28px,calc((100vw - 36px) / 10),40px);padding:0}
-  #stageBtns.allOpen #tbAll{order:2;border-left:1px solid var(--line);margin-left:2px}
+  #stageBtns.allOpen #tbAll{order:2;border-left:1px solid var(--line);margin-left:2px;height:46px}
   #stageBtns.allOpen #tbAll .tbLbl{display:inline}
   .app:not(.zen):has(#stageBtns.allOpen) .legend,.app:not(.zen):has(#stageBtns.allOpen) .hint{bottom:130px}
   .frame-card .app:not(.zen):has(#stageBtns.allOpen) .legend,.frame-card .app:not(.zen):has(#stageBtns.allOpen) .hint{bottom:64px}
