@@ -17,7 +17,7 @@ cd "$(dirname "$0")"
 [ -z "$(git status --porcelain)" ] || echo "Note: you have uncommitted changes; only what is committed gets deployed."
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 git archive HEAD | tar -x -C "$TMP"
-rm -rf "$TMP/CLAUDE.md" "$TMP/.gitignore" "$TMP/.gitattributes" "$TMP/deploy.sh" "$TMP/.github"
+rm -rf "$TMP/CLAUDE.md" "$TMP/.gitignore" "$TMP/.gitattributes" "$TMP/deploy.sh" "$TMP/.github" "$TMP/tests"
 cd "$TMP"
 # a test copy: keep it out of search results (robots.txt and the sitemap belong to the live site)
 if [ -n "$PREFIX" ]; then rm -f robots.txt sitemap.xml; find . -name "*.html" -exec sed -i 's|<head>|<head><meta name="robots" content="noindex, nofollow">|' {} +; fi

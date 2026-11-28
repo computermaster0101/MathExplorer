@@ -9,3 +9,4 @@
 .app[data-explorer="tiling"] .legend{padding:4px 8px}
 .app[data-explorer="tiling"] .hint{bottom:44px} .app[data-explorer="tiling"]:not(.zen) .hint{bottom:110px} .frame-card .app[data-explorer="tiling"]:not(.zen) .hint{bottom:44px}
 .app[data-explorer="tiling"] #stageCap[style*="block"] ~ .hint{display:none}
+.app[data-explorer="tiling"] #uniList{grid-template-columns:repeat(2,minmax(0,1fr))}   /* long names (Rhombicosidodecahedron): two to a row */

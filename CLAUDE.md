@@ -8,11 +8,12 @@ Math Explorer is a single-page static site made of plain HTML, CSS and native ES
 
 ## Running and checking
 
-Serve the folder over HTTP (modules don't load from `file://`), for example `python -m http.server 8000`, then open `http://localhost:8000/`. After editing, reload with Ctrl+Shift+R: browsers cache the modules, and the README's nginx config sends `Cache-Control: no-cache` for the same reason. There are no tests or linters. To check a change, load the page, use the affected explorer and mode, and watch the browser console. A missing import or a load-order problem shows up as an error the moment the explorer loads.
+Serve the folder over HTTP (modules don't load from `file://`), for example `python -m http.server 8000`, then open `http://localhost:8000/`. After editing, reload with Ctrl+Shift+R: browsers cache the modules, and the README's nginx config sends `Cache-Control: no-cache` for the same reason. There are no linters and no build-time tests. To check a change, load the page, use the affected explorer and mode, and watch the browser console. A missing import or a load-order problem shows up as an error the moment the explorer loads. `tests/` holds browser tests for the shell's controls and UX (keyboard, touch, Undo / Redo, screen-reader names, first visit, fewer settings, phone layout): Python + Playwright driving headless Chrome against the site served locally; `python tests/run_all.py` runs them all (starting `tests/serve.py` on port 8771), and `tests/README.md` says what each covers. They're for development only: `deploy.sh` leaves `tests/` out. Keep them passing when you change the shell, and add to them for new shell behaviour.
 
 ## Layout
 
 ```
+tests/                     browser tests (Python + Playwright, development only; not deployed): see tests/README.md
 index.html                 shell markup: stage, side panel, the explorer menu (#xBtn / #xList), import map
 css/app.css                shared theme, layout and panel controls
 js/main.js                 explorer registry, routing, mount/start/stop lifecycle
