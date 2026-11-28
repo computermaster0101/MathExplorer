@@ -43,6 +43,9 @@ import { resize, startLoop, stopLoop, tick, loopParts, loopBegin } from './loop.
 import { applyView, showView } from './io/share.js';
 import { onKey } from './input/keyboard.js';
 export { moving } from './input/keyboard.js';   /* the picture's play icon shows while nothing moves */
+import { moving as movingNow } from './input/keyboard.js';
+/** After Undo / Redo (main.js): hold still on the view brought back, which the turning (and the 4D turn) would carry off at once. */
+export function hold() { if (movingNow()) st.paused = true; }
 import { parseRoute } from '../../js/shell/route.js';
 import { addRecorder } from '../../js/common/motion.js';
 import { st } from './state.js';
