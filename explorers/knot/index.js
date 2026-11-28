@@ -209,6 +209,8 @@ buildKeys($('keyTable'), [['G', 'Ride the knot / stop riding'], ['← → ↑ �
 function go() { st.paused = false; if (ride.on) endRide(); else startRide(); }
 function resetView() { endRide(); S.reset(); st.paused = false; share.touch(); }
 export function moving() { return ride.on || st.spin || st.cycleSpeed > 0 || MO.moving(); }
+/** After Undo / Redo (main.js): hold still on the view brought back, which the turning would carry off at once. */
+export function hold() { if (moving()) st.paused = true; }
 
 // ---------- loop ----------
 // Rotation & motion (its own group): turning, rocking, tumbling, the camera's zoom and drift, and Slowly change

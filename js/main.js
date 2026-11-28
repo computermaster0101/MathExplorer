@@ -14,6 +14,7 @@
 //   layoutChanged()     the panel was hidden or shown, or full screen started or ended
 //   showView(code, force) the address changed to a view code (a pasted link, back/forward); force (Undo after a reset): apply it even if it's the code the explorer last wrote
 //   moving()            optional: true while anything moves that Space would pause; false shows the picture's play icon
+//   hold()              optional: pause if anything moves; called after Undo / Redo brings a view back (Polytopes, Knots)
 //   going()             optional: true while diving / flying / riding / walking, so a tap on a phone pauses rather than goes
 //   goLabel()           optional: what the picture's Go button (G) is called right now, e.g. 'Dive in'; null hides it
 //   extraCtl()          optional: one button of the explorer's own on the picture: { label, icon, on, run }; null hides it
@@ -187,6 +188,8 @@ window.addEventListener('hashchange', () => { bareHome = false; setActiveExplore
 window.addEventListener('mx:view', async e => {
   const { explorer: name, code } = parseRoute(e.detail); if (!code || name !== current || started !== name) return;
   restoreHash(e.detail);
-  colourFromCode(code); (await loaded[name]).showView?.(code, true); colourSync();   // true: even if it's the code the explorer wrote last
+  const api = await loaded[name];
+  colourFromCode(code); api.showView?.(code, true); colourSync();   // true: even if it's the code the explorer wrote last
+  api.hold?.();   // Polytopes and Knots: the view brought back would turn away at once, so motion pauses (Space or play carries on)
 });
 route(bareHome ? 'home' : 'link');
