@@ -11,3 +11,4 @@
 # design briefs and mockups dropped in for reference (deploy.sh would publish them)
 math-explorer-usability/
 tests/out/
+__pycache__/
