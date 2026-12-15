@@ -35,6 +35,7 @@ explorers/<name>/          one folder per explorer: stage.html, panel.html, styl
                            fractal, polytope, surface, knot, labyrinth, foam, complex, attractor, tiling, wave, draw, life
 vendor/three/              three.js r128 ES module build
 explore/<slug>.html        a plain page per explorer for search engines and sharing (css/pages.css, images/explorers/*.jpg)
+learn/*.html              classroom activity guides (question, steps, prediction, explanation, reading) for four explorers; listed in sitemap.xml
 robots.txt, sitemap.xml    for search engines; images/og.jpg is the home page's link-preview picture
 ```
 
