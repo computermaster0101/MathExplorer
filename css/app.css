@@ -240,7 +240,11 @@ body.galOpen{overflow:hidden}
 .galPic{display:block;aspect-ratio:1200/630;background:#060a12;overflow:hidden} .galPic img{display:block;width:100%;height:100%;object-fit:cover}
 .galTxt{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px}
 .galTxt b{font-size:15px} .galTxt small{color:var(--mute);font-size:12.5px} .galGo{color:var(--accent);font-size:12.5px;margin-top:6px}
-@media (max-width:600px){ .galIn{padding:20px 14px 32px} .galHead{flex-direction:column;align-items:stretch} .galHead h2{font-size:22px} .galGrid{grid-template-columns:1fr 1fr;gap:10px} .galTxt{padding:9px 10px 11px} .galTxt small{display:none} .galTxt b{font-size:13.5px} }
+.galFeatSec{margin-top:40px} .galFeatSec h2{margin:4px 0 6px;font-size:22px;letter-spacing:-.3px} .galFeatSec p{margin:0 0 16px;color:var(--mute)}
+.galFeatCard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.galFeatLink{display:flex;flex-direction:column;flex:1;color:var(--text);text-decoration:none} .galFeatLink:hover .galGo{text-decoration:underline} .galFeatLink:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.galFeatBtns{display:flex;gap:8px;padding:0 14px 14px} .galFeatBtns .btn{padding:6px 10px;font-size:12.5px}
+@media (max-width:600px){ .galFeatSec{margin-top:28px} .galFeatSec h2{font-size:19px} .galFeatCard .galTxt small{display:block} .galIn{padding:20px 14px 32px} .galHead{flex-direction:column;align-items:stretch} .galHead h2{font-size:22px} .galGrid{grid-template-columns:1fr 1fr;gap:10px} .galTxt{padding:9px 10px 11px} .galTxt small{display:none} .galTxt b{font-size:13.5px} }
 @media (prefers-reduced-motion: reduce){ .galCard{transition:none} .galCard:hover{transform:none} }
 
 /* ---------- the picture's buttons: a labelled player along the bottom of the picture ---------- */
